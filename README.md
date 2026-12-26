@@ -63,9 +63,9 @@ smart-food-rescue/
 ```
 
 ## Installation and Setup
+## Installation and Setup
 
 ### Prerequisites
-
 - Node.js and npm
 - MongoDB Atlas account or MongoDB installation
 - Git
@@ -88,14 +88,12 @@ npm install
 
 Create a `.env` file inside the `server` folder.
 
-Add:
-
 ```env
 MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_secret_key
 ```
 
-Use your own credentials. Never upload the `.env` file to GitHub.
+Never upload your `.env` file to GitHub.
 
 ### 4. Start the backend
 
@@ -103,13 +101,11 @@ Use your own credentials. Never upload the `.env` file to GitHub.
 npm run dev
 ```
 
-The backend runs at:
-
-`http://localhost:5000`
+Backend URL: `http://localhost:5000`
 
 ### 5. Install frontend dependencies
 
-Open another terminal:
+Open a second terminal:
 
 ```bash
 cd smart-food-rescue/client
@@ -122,9 +118,7 @@ npm install
 npm run dev
 ```
 
-Open:
-
-`http://localhost:5173`
+Frontend URL: `http://localhost:5173`
 
 ## Testing
 
