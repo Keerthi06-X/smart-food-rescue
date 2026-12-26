@@ -99,10 +99,24 @@ const verifyToken = (req, res, next) => {
 app.post("/api/auth/register", async (req, res) => {
   try {
     const { name, email, password, role } = req.body;
+    const normalizedEmail =
+      typeof email === "string" ? email.trim().toLowerCase() : "";
 
     if (!name || !email || !password || !role) {
       return res.status(400).json({
         message: "Please fill in all required fields"
+      });
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+      return res.status(400).json({
+        message: "Please enter a valid email address"
+      });
+    }
+
+    if (typeof password !== "string" || password.length < 6) {
+      return res.status(400).json({
+        message: "Password must be at least 6 characters"
       });
     }
 
@@ -113,11 +127,11 @@ app.post("/api/auth/register", async (req, res) => {
     }
 
     const existingUser = await User.findOne({
-      email: email.toLowerCase().trim()
+      email: normalizedEmail
     });
 
     if (existingUser) {
-      return res.status(400).json({
+      return res.status(409).json({
         message: "Email already registered"
       });
     }
@@ -126,7 +140,7 @@ app.post("/api/auth/register", async (req, res) => {
 
     const user = await User.create({
       name,
-      email: email.toLowerCase().trim(),
+      email: normalizedEmail,
       password: hashedPassword,
       role
     });
@@ -153,9 +167,15 @@ app.post("/api/auth/register", async (req, res) => {
   } catch (error) {
     console.error("Registration error:", error);
 
+    if (error.code === 11000) {
+      return res.status(409).json({
+        message: "Email already registered"
+      });
+    }
+
     res.status(500).json({
       message: "Registration failed",
-      error: error.message
+      error: "Internal server error"
     });
   }
 });
@@ -167,6 +187,8 @@ app.post("/api/auth/register", async (req, res) => {
 app.post("/api/auth/login", async (req, res) => {
   try {
     const { email, password } = req.body;
+    const normalizedEmail =
+      typeof email === "string" ? email.trim().toLowerCase() : "";
 
     if (!email || !password) {
       return res.status(400).json({
@@ -174,8 +196,14 @@ app.post("/api/auth/login", async (req, res) => {
       });
     }
 
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+      return res.status(400).json({
+        message: "Please enter a valid email address"
+      });
+    }
+
     const user = await User.findOne({
-      email: email.toLowerCase().trim()
+      email: normalizedEmail
     });
 
     if (!user) {
@@ -219,7 +247,7 @@ app.post("/api/auth/login", async (req, res) => {
 
     res.status(500).json({
       message: "Login failed",
-      error: error.message
+      error: "Internal server error"
     });
   }
 });
