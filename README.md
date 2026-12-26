@@ -182,6 +182,20 @@ Additional Code0 activities and their independently verified outcomes will be do
 
 [Smart Food Rescue – GitHub](https://github.com/Keerthi06-X/smart-food-rescue)
 
+## Application Screenshots
+
+### Homepage
+![Homepage](screenshots/homepage.png)
+
+### Donor Dashboard
+![Donor Dashboard](screenshots/donor-dashboard.png)
+
+### Available Food
+![Available Food](screenshots/available-food.png)
+
+### NGO Dashboard
+![NGO Dashboard](screenshots/ngo-dashboard.png)
+
 ## Author
 
 Developed as a MERN Stack Technical Assessment Project for Frigga Cloud Labs.
