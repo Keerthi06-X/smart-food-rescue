@@ -128,18 +128,44 @@ The following workflows have been manually tested during development:
 - Food expiry alerts.
 - MongoDB database connectivity.
 
-## Code0 AI Development Tool Usage
+## Code0 Usage – Development Activities
 
-Code0 was used as part of the development process, as required by the technical assessment.
+Code0 was used as the AI development tool during the development and improvement of Smart Food Rescue.
 
 ### Activity 1: Project Security Review
+- Used Code0 to review the React frontend, Express backend, MongoDB models, authentication, validation, and security.
+- Identified potential issues involving input validation, authentication, request handling, and error responses.
+- Independently reviewed the findings against the project source code.
+- No files were modified during this review.
 
-Used Code0 to review the frontend, backend, authentication, database models, API routes, validation and security practices. It identified potential issues for further investigation.
+### Activity 2: Food Request Workflow Verification
+- Used Code0 to investigate the food request, approval, and rejection workflows.
+- Verified that multiple approval and rejection scenarios could cause inconsistent food request statuses.
+- Reviewed the relevant backend routes and MongoDB request model.
+- No files were modified during this investigation.
 
-### Activity 2: Request Workflow Verification
+### Activity 3: Registration and Login Review
+- Used Code0 to inspect email validation, password validation, duplicate registration, bcrypt password hashing, JWT authentication, and error handling.
+- Confirmed that password hashing and JWT verification were implemented.
+- Identified missing server-side input validation and duplicate database error handling.
+- No files were modified during this review.
 
-Used Code0 to investigate request creation, approval and rejection logic. It helped identify potential problems involving multiple requests and food status updates.
+### Activity 4: Authentication Validation and Error Handling Fix
+- Used Code0 to implement server-side email validation for registration and login.
+- Added a minimum six-character password requirement during registration.
+- Added HTTP 409 handling for duplicate MongoDB email errors.
+- Replaced internal registration and login error details with safe generic responses.
+- Preserved the existing frontend, bcrypt hashing, JWT behavior, and successful API response structure.
 
+**Independent Verification and Testing:**
+- Ran `node --check server/server.js` successfully.
+- Tested invalid email directly against the backend; it was rejected.
+- Tested a password shorter than six characters directly against the backend; it was rejected.
+- Tested duplicate registration; the existing email was rejected.
+- Tested normal registration successfully.
+- Tested normal login successfully.
+
+**Outcome:** Authentication validation and error handling were improved, and the main registration and login workflows were tested successfully.
 ### Further Activities
 
 Additional Code0 activities and their independently verified outcomes will be documented here as they are completed.
