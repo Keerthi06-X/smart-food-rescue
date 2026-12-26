@@ -1,4 +1,4 @@
-# Smart Food Rescue 
+# Smart Food Rescue
 
 ## Save Food. Feed Lives. Change Tomorrow.
 
@@ -10,18 +10,17 @@ Restaurants, hotels, and individuals often have surplus food that goes to waste,
 
 ## Solution
 
-Smart Food Rescue provides a centralized platform where donors can list surplus food, NGOs can discover and request available donations, and donors can manage requests. The platform also tracks food expiry dates and collection status.
+Smart Food Rescue provides a centralized platform where donors can list extra food, NGOs can discover and request available donations, and donors can manage requests. The platform also tracks food expiry dates and collection status.
 
 ## Key Features
 
-- **User Authentication:** Registration and login with role-based access.
-- **Donor Dashboard:** Add food donations and manage incoming requests.
-- **NGO Dashboard:** Browse available food and request donations.
-- **Food Management:** Track food availability and collection status.
-- **Request Management:** Donors can approve or reject NGO requests.
-- **Collection Tracking:** NGOs can mark approved donations as collected.
-- **Expiry Alerts:** Identify food donations approaching their expiry dates.
-- **Dashboard Statistics:** View donation and request summaries.
+- User authentication with role-based access.
+- Donor dashboard to add donations and manage requests.
+- NGO dashboard to browse and request available food.
+- Food availability and collection tracking.
+- Donor approval and rejection of requests.
+- Expiry alerts for approaching food expiry dates.
+- Dashboard statistics for donations and requests.
 
 ## Technologies Used
 
@@ -41,7 +40,6 @@ Smart Food Rescue provides a centralized platform where donors can list surplus 
 
 ```text
 smart-food-rescue/
-│
 ├── client/
 │   ├── public/
 │   └── src/
@@ -49,20 +47,16 @@ smart-food-rescue/
 │       ├── App.css
 │       ├── index.css
 │       └── main.jsx
-│
 ├── server/
 │   ├── models/
 │   │   ├── User.js
 │   │   ├── Food.js
 │   │   └── Request.js
 │   ├── server.js
-│   ├── package.json
-│   └── .gitignore
-│
+│   └── package.json
 └── README.md
 ```
 
-## Installation and Setup
 ## Installation and Setup
 
 ### Prerequisites
@@ -139,12 +133,15 @@ The following workflows have been manually tested during development:
 Code0 was used as part of the development process, as required by the technical assessment.
 
 ### Activity 1: Project Security Review
+
 Used Code0 to review the frontend, backend, authentication, database models, API routes, validation and security practices. It identified potential issues for further investigation.
 
 ### Activity 2: Request Workflow Verification
+
 Used Code0 to investigate request creation, approval and rejection logic. It helped identify potential problems involving multiple requests and food status updates.
 
 ### Further Activities
+
 Additional Code0 activities and their independently verified outcomes will be documented here as they are completed.
 
 ## Future Improvements
@@ -165,4 +162,4 @@ Developed as a MERN Stack Technical Assessment Project for Frigga Cloud Labs.
 
 ---
 
-**Together Against Food Waste.** 
+**Together Against Food Waste.** ❤️
