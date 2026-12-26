@@ -3,6 +3,7 @@ const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
 const dotenv = require("dotenv");
+const path = require("path");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
@@ -57,6 +58,12 @@ const getExpiryAlert = (expiryDate) => {
 
   return "fresh";
 };
+
+// ======================================
+// FRONTEND (built by `npm run build`)
+// ======================================
+
+app.use(express.static(path.join(__dirname, "../client/dist")));
 
 // ======================================
 // HOME ROUTE
