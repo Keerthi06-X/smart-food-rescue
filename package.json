@@ -1,0 +1,11 @@
+{
+  "name": "smart-food-rescue",
+  "private": true,
+  "scripts": {
+    "build": "npm ci --prefix client --include=dev && npm run build --prefix client && npm ci --prefix server --omit=dev",
+    "start": "node server/server.js"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

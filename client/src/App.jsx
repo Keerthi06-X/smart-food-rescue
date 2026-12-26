@@ -8,7 +8,7 @@ import {
   CheckCircle, BarChart3, CalendarDays
 } from "lucide-react";
 
-const API = "http://localhost:5000/api";
+const API = import.meta.env.VITE_API_URL || "/api";
 
 function App() {
   const [showAuth, setShowAuth] = useState(false);
