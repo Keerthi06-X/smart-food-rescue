@@ -1,4 +1,4 @@
-# Smart Food Rescue 🍲
+# Smart Food Rescue 
 
 ## Save Food. Feed Lives. Change Tomorrow.
 
@@ -171,4 +171,4 @@ Developed as a MERN Stack Technical Assessment Project for Frigga Cloud Labs.
 
 ---
 
-**Together Against Food Waste.** ❤️
+**Together Against Food Waste.** 
